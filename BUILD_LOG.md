@@ -56,3 +56,7 @@
 - 2026-12-12 DECISION: README, docs/demo.gif (6 frames, Chrome), docs/demo-script.md, docs/builder-center-article.md (~870 words), docs/linkedin-post.md drafted from this log.
 - 2026-12-12 METRIC: secret scan before push: gitleaks (staged) no leaks; grep 5 hits = templates/placeholders only, 0 real IDs. Raw Claude Code log contains the account ID → only a redacted copy is committed.
 - 2026-12-12 DECISION: GitHub repo Suju75/day-one-lab created PRIVATE and pushed. Going public waits for Sujal's OK.
+- 2026-12-12 FIX: README Mermaid showed 'Unable to render rich display' on GitHub → quoted all node/edge labels.
+- 2026-12-12 DECISION: with Sujal's OK, final scan (gitleaks full history: no leaks; 0 real 12-digit IDs; no address/personal email) → repo made PUBLIC; homepage + topics set.
+- 2026-12-12 ERROR: GitHub README Mermaid shows "Unable to render rich display" in headless Chrome screenshots. Quoting labels didn't change headless; real Chrome renders it fine → headless-only (GitHub draws Mermaid in an iframe).
+- 2026-12-12 DECISION: demo video = 75 s captioned MP4, no voice (Sujal's choice): 9 shots (site, CMA card, Ergo card, cards.json, diagram, explainer lesson, snags table, cost, end card). ffmpeg encode 15 s, 9.6 MB, 720p30. docs/day-one-lab-demo.mp4.

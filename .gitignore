@@ -15,3 +15,4 @@ results/
 results/raw/
 proof/*.jsonl
 !proof/*.redacted.jsonl
+docs/video-src/
