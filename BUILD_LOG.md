@@ -87,3 +87,10 @@
 - TESTS: 14/14 (5 new: list works, our-IAM-deny = broken, service gate = gated, GPT-6 gated, no_api).
 - DEPLOY: IAM-only change + code. Live invoke 200. 19 cards, no IDs/ARNs. Explainer ran 5× (436 in / 72 out tokens).
 - COST: still ~$0/month; daily run adds ~14 list calls (free) + 1 refused GPT-6 call (no tokens billed).
+
+## 2026-12-12 08:40 — Batch 3: 19 → 36 launches (scorecard step 1 of 3)
+- Added 17 re:Invent 2026 launches, all $0 read-only describe/list calls (EC2 offerings, list/describe ops).
+- New findings: Aurora DB branching only in us-east-2 (snag); Device Farm lists 2 Android emulators but no iOS simulators though both were announced (snag); P7-Rubin blocked by Capacity Blocks limit (gated); EC2 at the edge API in SDK but rejected (gated); C9gn / M9i / C9a / U8inh / Mac M6 not offered to this account in us-west-2, us-east-1, us-east-2 (gated).
+- Live run: 36 cards — works 19, gated 9, snag 4, no_api 4, broken 0. No IDs/ARNs. Explainer ran 9× (765 in / 144 out tokens).
+- Tests 19/19. Deploy: IAM read-only additions + code.
+- Note for scorecard: Nova 2 Lite isn't a re:Invent 2026 launch — exclude it from the re:Invent totals.

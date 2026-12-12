@@ -96,6 +96,16 @@ export class DayOneLabStack extends cdk.Stack {
       ],
       resources: ["*"],
     }));
+    // Batch 3 (Dec 12): read-only describe/list calls only.
+    fn.addToRolePolicy(new iam.PolicyStatement({
+      actions: [
+        "elasticloadbalancing:ListProxies", "assurance:ListEnvironments", "bedrock-agentcore:ListAgentRuntimes",
+        "athena:ListEngineVersions", "rds:DescribeBranches", "devicefarm:ListDevices",
+        "ecr-public:DescribePremiumRepositories", "ec2:DescribeVirtualEdgeNetworkGateways",
+        "ec2:DescribeInstanceTypeOfferings", "ec2:DescribeCapacityBlockOfferings",
+      ],
+      resources: ["*"],
+    }));
     // GPT-6 probe: one tiny call (currently returns "not available for this account").
     fn.addToRolePolicy(new iam.PolicyStatement({
       actions: ["bedrock:InvokeModel"],

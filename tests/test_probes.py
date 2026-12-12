@@ -85,5 +85,32 @@ class Batch2(unittest.TestCase):
         with mock.patch.object(run.S, "get_available_services", return_value=["ec2", "quicksight"]):
             self.assertEqual(run.run_one("aws-quick-docs")["status"], "no_api")
 
+class Batch3(unittest.TestCase):
+    def test_ec2_family_offered_here_works(self):
+        with mock.patch.object(run.S, "client") as c:
+            c.return_value.describe_instance_type_offerings.return_value = {"InstanceTypeOfferings": [{"InstanceType": "t9g.micro"}]}
+            self.assertEqual(run.run_one("ec2-t9g")["status"], "works")
+    def test_ec2_family_nowhere_is_gated(self):
+        with mock.patch.object(run.S, "client") as c:
+            c.return_value.describe_instance_type_offerings.return_value = {"InstanceTypeOfferings": []}
+            self.assertEqual(run.run_one("ec2-c9gn")["status"], "gated")
+    def test_devicefarm_android_only_is_snag(self):
+        with mock.patch.object(run.S, "client") as c:
+            c.return_value.list_devices.return_value = {"devices": [
+                {"name": "Google Pixel 11 Emulator", "platform": "ANDROID", "type": "VIRTUAL"},
+                {"name": "Apple iPhone 14", "platform": "IOS", "type": "PHONE"}]}
+            row = run.run_one("device-farm-virtual-devices")
+        self.assertEqual(row["status"], "snag"); self.assertIn("iOS simulators", row["fix"])
+    def test_aurora_branching_other_region_is_snag(self):
+        with mock.patch.object(run.S, "client") as c:
+            c.return_value.describe_branches.side_effect = [
+                client_error("InvalidAction", "DescribeBranches is not available in this region."), {}]
+            self.assertEqual(run.run_one("aurora-database-branching")["status"], "snag")
+    def test_p7_limit_is_gated(self):
+        with mock.patch.object(run.S, "client") as c:
+            c.return_value.describe_capacity_block_offerings.side_effect = client_error(
+                "CapacityBlockDescribeLimitExceeded", "Your existing service limits are not sufficient")
+            self.assertEqual(run.run_one("ec2-p7-rubin")["status"], "gated")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

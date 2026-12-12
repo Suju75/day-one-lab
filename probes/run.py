@@ -176,6 +176,102 @@ BATCH2 = {
 }
 PROBES.update(BATCH2)
 
+# ---- Batch 3 (Dec 12): more re:Invent 2026 launches. All $0 read-only describe/list calls. ----
+def ec2_family(prefix, label):
+    """Is the new instance family offered? us-west-2 first, then the two other big US regions."""
+    out = {}
+    for reg in (REGION, "us-east-1", "us-east-2"):
+        offers = S.client("ec2", region_name=reg).describe_instance_type_offerings(
+            LocationType="region", Filters=[{"Name": "instance-type", "Values": [prefix + ".*", prefix + "-*"]}])["InstanceTypeOfferings"]
+        out[reg] = sorted(o["InstanceType"] for o in offers)
+        if offers and reg == REGION:
+            return "works", {"note": f"{len(offers)} {label} sizes offered in {REGION}.", "sizes": out[reg][:6]}
+        if offers:
+            return "snag", {"note": f"Not offered in {REGION}.", "fix": f"Launch {label} in {reg}; {REGION} doesn't offer it yet."}
+    return "gated", {"note": f"No {label} sizes offered to this account in us-west-2, us-east-1 or us-east-2.",
+                     "fix": "No self-serve fix: preview/limited access. Request access from AWS."}
+
+def probe_athena_duckdb():
+    ev = [e.get("SelectedEngineVersion", "") for e in S.client("athena").list_engine_versions()["EngineVersions"]]
+    if any("duckdb" in v.lower() for v in ev):
+        return "works", {"note": "DuckDB is listed as an Athena engine version in this account."}
+    return "gated", {"note": "DuckDB engine not listed for this account.", "engines": ev[:6]}
+
+def probe_aurora_branching():
+    try:
+        S.client("rds").describe_branches()
+        return "works", {"note": f"DescribeBranches works in {REGION}."}
+    except botocore.exceptions.ClientError as e:
+        if "not available in this region" not in e.response["Error"]["Message"]:
+            raise
+        west = scrub(e.response["Error"]["Message"])
+    for reg in ("us-east-2", "us-east-1"):
+        try:
+            S.client("rds", region_name=reg).describe_branches()
+            return "snag", {"direct_id_error": west, "note": f"Works in {reg}.",
+                            "fix": f"Aurora database branching (preview) is only in {reg} so far: create the cluster there."}
+        except botocore.exceptions.ClientError:
+            continue
+    return "gated", {"direct_id_error": west}
+
+def probe_devicefarm_virtual():
+    # Device Farm only runs in us-west-2. Announced: Android emulators AND iOS simulators.
+    devs = S.client("devicefarm", region_name="us-west-2").list_devices()["devices"]
+    virt = [d for d in devs if (d.get("type") or "").upper() == "VIRTUAL" or "emulator" in d.get("name", "").lower()
+            or "simulator" in d.get("name", "").lower()]
+    android = [d["name"] for d in virt if d.get("platform") == "ANDROID"]
+    ios = [d["name"] for d in virt if d.get("platform") == "IOS"]
+    if android and ios:
+        return "works", {"note": f"{len(android)} Android emulators and {len(ios)} iOS simulators listed."}
+    if android or ios:
+        missing = "iOS simulators" if android else "Android emulators"
+        return "snag", {"note": f"Only {len(android) or len(ios)} {'Android emulators' if android else 'iOS simulators'} listed: {', '.join((android or ios)[:3])}.",
+                        "fix": f"{missing} were announced but aren't in the device list yet. Use real devices for that platform for now."}
+    return "gated", {"note": "No virtual devices listed for this account."}
+
+def probe_ec2_edge():
+    try:
+        S.client("ec2").describe_virtual_edge_network_gateways()
+        return "works", {"note": "DescribeVirtualEdgeNetworkGateways works."}
+    except botocore.exceptions.ClientError as e:
+        msg = e.response["Error"]["Message"]
+        if "is not valid for this web service" in msg or e.response["Error"]["Code"] in ("InvalidAction", "UnauthorizedOperation") and "not authorized to perform" not in msg:
+            return "gated", {"error_code": e.response["Error"]["Code"], "error": scrub(msg),
+                             "fix": "No self-serve fix: the API is in the SDK, but EC2 rejects it for this account (gated preview)."}
+        raise
+
+def probe_p7_rubin():
+    try:
+        r = S.client("ec2").describe_capacity_block_offerings(InstanceType="p7-rubin.48xlarge", InstanceCount=1, CapacityDurationHours=24)
+        n = len(r["CapacityBlockOfferings"])
+        return ("works" if n else "gated"), {"note": f"{n} Capacity Block offerings for p7-rubin.48xlarge."}
+    except botocore.exceptions.ClientError as e:
+        if e.response["Error"]["Code"] == "CapacityBlockDescribeLimitExceeded":
+            return "gated", {"error_code": "CapacityBlockDescribeLimitExceeded", "error": scrub(e.response["Error"]["Message"]),
+                             "fix": "Sold only through EC2 Capacity Blocks; a new account's limits are too low. Ask AWS for a Capacity Blocks limit increase."}
+        raise
+
+BATCH3 = {
+    "elb-for-envoy": lambda: list_probe("elb-proxy", "list_proxies"),
+    "aws-assurance": lambda: list_probe("assurance", "list_environments"),
+    "agentcore-runtime-v2": lambda: list_probe("bedrock-agentcore-control", "list_agent_runtimes"),
+    "athena-duckdb": probe_athena_duckdb,
+    "aurora-database-branching": probe_aurora_branching,
+    "device-farm-virtual-devices": probe_devicefarm_virtual,
+    "ecr-public-premium-content": lambda: list_probe("ecr-public", "describe_premium_repositories", region="us-east-1"),
+    "ec2-at-the-edge": probe_ec2_edge,
+    "ec2-t9g": lambda: ec2_family("t9g", "T9g"),
+    "ec2-x9g": lambda: ec2_family("x9g", "X9g"),
+    "ec2-i9g": lambda: ec2_family("i9g", "I9g"),
+    "ec2-c9gn": lambda: ec2_family("c9gn", "C9gn"),
+    "ec2-m9i": lambda: ec2_family("m9i", "M9i"),
+    "ec2-c9a": lambda: ec2_family("c9a", "C9a"),
+    "ec2-u8inh-high-memory": lambda: ec2_family("u8inh", "U8inh"),
+    "ec2-mac-m6": lambda: ec2_family("mac-m6", "Mac M6"),
+    "ec2-p7-rubin": probe_p7_rubin,
+}
+PROBES.update(BATCH3)
+
 def run_one(name):
     """Run one probe. A throttling/5xx error is 'retry_later', so a busy AWS minute never flips a card to broken."""
     try:
