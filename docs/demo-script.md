@@ -4,7 +4,7 @@ Record: screen (QuickTime → New Screen Recording) + your voice. Crop out any A
 
 | Time | Screen | Say (simple English) |
 |---|---|---|
-| 0–8 s (demo moment) | https://day-one-lab.amplify.app — point at the 🔒 Claude Managed Agents card | "AWS launched Claude Managed Agents on Bedrock 11 days ago. I tried it. My account gets a 403. This site tells you that before you lose an evening." |
+| (old slideshow script, replaced by live recording — see docs/video/) 0–8 s | https://day-one-lab.amplify.app — point at the 🔒 Claude Managed Agents card | "AWS launched Claude Managed Agents on Bedrock 11 days ago. I tried it. My account gets a 403. This site tells you that before you lose an evening." |
 | 8–20 s | Point at Amazon Ergo ⚠️ card | "Amazon Ergo works, but with a snag: the normal model ID fails, and its hidden reasoning eats small token limits. The card shows the exact fix." |
 | 20–32 s | Open the cards.json URL | "Every morning a Lambda function sends one tiny real call to each new launch and writes the result here." |
 | 32–45 s | README architecture diagram on GitHub | "EventBridge runs it daily. Results go to DynamoDB. Nova Micro writes the plain-English line, but only when a status changes, so most days it costs nothing." |

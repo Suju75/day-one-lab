@@ -63,3 +63,7 @@
 - 2026-12-12 DECISION: Builder Center article draft created in Sujal's account (title, description, 808-word body via Markdown paste, cover image, 5 tags: amazon-bedrock, aws-amplify, aws-lambda, serverless, amazon-dynamodb). NOT published.
 - 2026-12-12 ERROR: browser `type` into Builder Center dropped letters in title/description ("norml", "ne", "etry"). Pasted body was intact. FIX: set field values directly (form_input) → preview verified correct.
 - 2026-12-12 DECISION: LinkedIn post typed into composer, text verified complete. NOT posted. Hackathon "Join" left for Sujal (accepting contest rules).
+- 2026-12-12 ERROR: live recording take 1: region 1280x800 on a 1512x982-pt screen (too small), Terminal bounds applied to the wrong window (another session visible), Claude app visible at the end, f-string quoting crash, Chrome "controlled by automated test software" bar. Take deleted.
+- 2026-12-12 FIX: helpers moved to docs/video/fmt.py; zsh `print -rn --` (typed hyphens were dropped); dry run without recording + full-screen window test first; Safari instead of Chrome.
+- 2026-12-12 ERROR: take 2: Terminal window lookup by bounds failed (macOS set y=33 not 25) → demo never ran. Take deleted. FIX: track window by id; abort + delete if demo doesn't start in 4 s.
+- 2026-12-12 DECISION: take 3 used. Raw screen recording trimmed at 54 s (before windows close), top strip cropped (menu bar, Safari toolbar), raw file deleted. Captions + end card added. Final docs/day-one-lab-demo.mp4: 67.3 s, 1920x1136, 2.1 MB (replaces the slideshow version).

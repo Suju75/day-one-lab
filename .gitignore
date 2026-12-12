@@ -16,3 +16,5 @@ results/raw/
 proof/*.jsonl
 !proof/*.redacted.jsonl
 docs/video-src/
+docs/video/test-*.png
+docs/video/raw-cut.mp4
