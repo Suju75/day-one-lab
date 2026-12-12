@@ -68,3 +68,4 @@
 - 2026-12-12 ERROR: take 2: Terminal window lookup by bounds failed (macOS set y=33 not 25) → demo never ran. Take deleted. FIX: track window by id; abort + delete if demo doesn't start in 4 s.
 - 2026-12-12 DECISION: take 3 used. Raw screen recording trimmed at 54 s (before windows close), top strip cropped (menu bar, Safari toolbar), raw file deleted. Captions + end card added. Final docs/day-one-lab-demo.mp4: 67.3 s, 1920x1136, 2.1 MB (replaces the slideshow version).
 - 2026-12-12 DECISION: Sujal prefers the slideshow version → docs/day-one-lab-demo.mp4 restored to the 75 s captioned slideshow (main, linked in article). Live recording kept as docs/day-one-lab-live-demo.mp4.
+- 2026-12-12 FIX: slideshow end slide now says 'Built by Sujal Jethva' (credit was missing).
