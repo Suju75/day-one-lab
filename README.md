@@ -22,14 +22,14 @@ Launches tested now: **Amazon Ergo** (⚠️ needs the `us.` inference profile; 
 ## Architecture
 ```mermaid
 flowchart LR
-  S[EventBridge Scheduler<br/>daily 14:07 UTC] --> L[Lambda: probe runner<br/>Python 3.13, arm64]
-  L -->|1 tiny call each| P[New AWS launches<br/>Bedrock · Amplify Gen 3 · CMA]
-  L -->|only if status changed| N[Bedrock Nova Micro<br/>plain-English line]
-  L --> D[(DynamoDB<br/>history + LATEST)]
-  L -->|cards.json| B[(S3, private)]
-  B --> C[CloudFront<br/>OAC, 5-min cache]
-  V[Visitor] --> A[Amplify Gen 3<br/>static site, $0 Basic plan]
-  A -->|fetch cards.json| C
+  S["EventBridge Scheduler<br/>daily 14:07 UTC"] --> L["Lambda probe runner<br/>Python 3.13 arm64"]
+  L -->|"1 tiny call each"| P["New AWS launches<br/>Bedrock, Amplify Gen 3, CMA"]
+  L -->|"only if status changed"| N["Bedrock Nova Micro<br/>plain-English line"]
+  L --> D[("DynamoDB<br/>history + LATEST")]
+  L -->|"cards.json"| B[("S3 private bucket")]
+  B --> C["CloudFront<br/>OAC, 5-min cache"]
+  V["Visitor"] --> A["Amplify Gen 3<br/>static site, Basic plan"]
+  A -->|"fetch cards.json"| C
 ```
 
 ## AWS services and why
