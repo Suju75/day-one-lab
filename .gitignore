@@ -1,0 +1,17 @@
+*.pem
+.env*
+.venv/
+__pycache__/
+amplify_outputs.json
+build/
+cdk.context.json
+cdk.out/
+infra/cdk.context.json
+infra/cdk.out/
+infra/node_modules/
+node_modules/
+proof/*.err
+results/
+results/raw/
+proof/*.jsonl
+!proof/*.redacted.jsonl

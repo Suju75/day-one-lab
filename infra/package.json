@@ -1,0 +1,3 @@
+{ "name": "day-one-lab-infra", "private": true, "bin": { "app": "bin/app.ts" },
+  "scripts": { "cdk": "cdk" },
+  "devDependencies": { "aws-cdk": "^2", "aws-cdk-lib": "^2", "constructs": "^10", "ts-node": "^10", "typescript": "^5", "@types/node": "^22" } }

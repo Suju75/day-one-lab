@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day-One Lab — every new AWS launch, tested for real</title>
+  <meta name="description" content="Every new AWS launch, called for real from a normal AWS account on day one. Does it work, have a snag, or is it gated?">
+  <link rel="preconnect" href="https://d202ep2rjaz9ph.cloudfront.net" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to results</a>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Day-One Lab</h1>
+      <p class="pitch">Every new AWS launch, tested for real — called from a normal account on day one, so you know if it works before you build on it.</p>
+      <p class="note" id="account-note" hidden></p>
+      <p class="meta" id="generated" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h2 class="visually-hidden">Launch results</h2>
+    <ul class="legend" aria-label="Status legend">
+      <li><span class="badge works">Works</span></li>
+      <li><span class="badge snag">Works with a snag</span></li>
+      <li><span class="badge gated">Gated</span></li>
+      <li><span class="badge no_api">No API yet</span></li>
+      <li><span class="badge broken">Broken</span></li>
+    </ul>
+    <div id="status" class="status" role="status" aria-live="polite">Loading the latest test results…</div>
+    <ul id="cards" class="cards" aria-label="Tested launches"></ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by Sujal Jethva on AWS Lambda, DynamoDB, Bedrock (Nova Micro), CloudFront and Amplify</p>
+      <p><a href="https://github.com/Suju75">github.com/Suju75</a></p>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

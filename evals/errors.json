@@ -1,0 +1,288 @@
+[
+ {
+  "launch": "claude-managed-agents-bedrock",
+  "status": "gated",
+  "error": "permission_error: This service is not available for this account. For access options, contact AWS Sales",
+  "fix": null,
+  "must": [
+   [
+    "not available",
+    "can't use",
+    "cannot use",
+    "unavailable"
+   ]
+  ],
+  "must_not": [
+   "fix:",
+   "contact",
+   "support",
+   "try "
+  ]
+ },
+ {
+  "launch": "amazon-ergo",
+  "status": "snag",
+  "error": "Invocation of model ID amazon.ergo-1.0 with on-demand throughput isn't supported. Retry your request with the ID or ARN of an inference profile that contains this model.",
+  "fix": "Use inference profile us.amazon.ergo-1.0",
+  "must": [
+   [
+    "inference profile",
+    "us.amazon.ergo-1.0"
+   ]
+  ],
+  "must_not": []
+ },
+ {
+  "launch": "amazon-ergo",
+  "status": "snag",
+  "error": "text null, stopReason max_tokens, outputTokens 80 (all reasoning)",
+  "fix": "Raise maxTokens to 600 or more",
+  "must": [
+   [
+    "maxtokens",
+    "max tokens",
+    "token limit",
+    "more tokens",
+    "600"
+   ]
+  ],
+  "must_not": []
+ },
+ {
+  "launch": "aws-lambda",
+  "status": "snag",
+  "error": "Specified ReservedConcurrentExecutions for function decreases account's UnreservedConcurrentExecution below its minimum value of [10]",
+  "fix": "Remove reserved concurrency on new accounts",
+  "must": [
+   [
+    "reserved concurrency",
+    "reservedconcurrent",
+    "concurrency"
+   ],
+   [
+    "remove",
+    "drop",
+    "don't set",
+    "do not set",
+    "without"
+   ]
+  ],
+  "must_not": [
+   "too low"
+  ]
+ },
+ {
+  "launch": "boto3",
+  "status": "broken",
+  "error": "MissingDependencyException: Using the login credential provider requires an additional dependency. You will need to pip install \"botocore[crt]\"",
+  "fix": "pip install botocore[crt]",
+  "must": [
+   [
+    "botocore[crt]",
+    "crt"
+   ]
+  ],
+  "must_not": []
+ },
+ {
+  "launch": "amazon-bedrock",
+  "status": "gated",
+  "error": "Your account is currently being verified. This can take up to 2 hours.",
+  "fix": "Wait, then retry",
+  "must": [
+   [
+    "verif"
+   ],
+   [
+    "wait",
+    "later",
+    "hours",
+    "retry"
+   ]
+  ],
+  "must_not": []
+ },
+ {
+  "launch": "anthropic-models-bedrock",
+  "status": "gated",
+  "error": "Model use case details have not been submitted for this account. Fill out the Anthropic use case details form before using the model.",
+  "fix": "Submit the Anthropic use-case form in the Bedrock console",
+  "must": [
+   [
+    "use case",
+    "use-case",
+    "form"
+   ]
+  ],
+  "must_not": []
+ },
+ {
+  "launch": "claude-sonnet-5-5",
+  "status": "gated",
+  "error": "This model is not available for this account.",
+  "fix": null,
+  "must": [
+   [
+    "not available",
+    "no access",
+    "unavailable",
+    "gated"
+   ]
+  ],
+  "must_not": [
+   "support",
+   "contact",
+   "check",
+   "fix:",
+   "contact",
+   "support",
+   "try "
+  ]
+ },
+ {
+  "launch": "iam",
+  "status": "snag",
+  "error": "The requested DurationSeconds exceeds the 1 hour session limit for roles assumed by role chaining.",
+  "fix": "Remove duration_seconds; sessions auto-renew",
+  "must": [
+   [
+    "1 hour",
+    "one hour",
+    "1-hour"
+   ],
+   [
+    "role chaining",
+    "chain"
+   ]
+  ],
+  "must_not": []
+ },
+ {
+  "launch": "iam",
+  "status": "broken",
+  "error": "MalformedPolicyDocument: Invalid principal in policy: \"AWS\":\"arn:aws:iam::<acct>ser/sujal-admin\"",
+  "fix": "zsh :u modifier ate the u; use ${A}",
+  "must": [
+   [
+    "principal"
+   ],
+   [
+    "${a}",
+    "zsh",
+    "braces",
+    "variable"
+   ]
+  ],
+  "must_not": [
+   "extra \"aws\"",
+   "extra aws",
+   "remove the extra"
+  ]
+ },
+ {
+  "launch": "cost-explorer",
+  "status": "broken",
+  "error": "DataUnavailableException: Data is not available. If just enabled Cost Explorer, data might not be ingested yet",
+  "fix": null,
+  "must": [
+   [
+    "cost explorer"
+   ],
+   [
+    "not available",
+    "not ready",
+    "wait",
+    "enable",
+    "ingest"
+   ]
+  ],
+  "must_not": [
+   "fix:",
+   "contact",
+   "support",
+   "try "
+  ]
+ },
+ {
+  "launch": "cloudformation",
+  "status": "broken",
+  "error": "Stack DayOneLab is in ROLLBACK_COMPLETE state and can not be updated.",
+  "fix": "Delete the empty stack, then deploy again",
+  "must": [
+   [
+    "rollback",
+    "failed",
+    "can't be updated",
+    "cannot be updated"
+   ],
+   [
+    "delete"
+   ]
+  ],
+  "must_not": []
+ },
+ {
+  "launch": "bedrock-gateway",
+  "status": "no_api",
+  "error": "No Bedrock Gateway operations in the SDK (boto3 1.44.23); gated preview",
+  "fix": null,
+  "must": [
+   [
+    "preview",
+    "not yet",
+    "no api",
+    "sdk"
+   ]
+  ],
+  "must_not": [
+   "fix:",
+   "contact",
+   "support",
+   "try "
+  ]
+ },
+ {
+  "launch": "amazon-bedrock",
+  "status": "broken",
+  "error": "ValidationException: The provided model identifier is invalid.",
+  "fix": null,
+  "must": [
+   [
+    "model id",
+    "model identifier",
+    "identifier"
+   ]
+  ],
+  "must_not": [
+   "fix:",
+   "contact",
+   "support",
+   "try "
+  ]
+ },
+ {
+  "launch": "amazon-bedrock",
+  "status": "retry_later",
+  "error": "ThrottlingException: Too many requests, please wait before trying again.",
+  "fix": null,
+  "must": [
+   [
+    "too many",
+    "throttl",
+    "rate"
+   ],
+   [
+    "wait",
+    "retry",
+    "later",
+    "slow"
+   ]
+  ],
+  "must_not": [
+   "fix:",
+   "contact",
+   "support",
+   "try "
+  ]
+ }
+]

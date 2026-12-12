@@ -1,0 +1,92 @@
+[
+  {
+    "case": 1,
+    "pass": true,
+    "words": 7,
+    "text": "This service is unavailable for this account."
+  },
+  {
+    "case": 2,
+    "pass": true,
+    "words": 13,
+    "text": "Model ID amazon.ergo-1.0 can't use on-demand throughput directly. Fix: Use inference profile us.amazon.ergo-1.0"
+  },
+  {
+    "case": 3,
+    "pass": true,
+    "words": 22,
+    "text": "The text is null, and the process stopped due to reaching the maximum token limit. Fix: Raise maxTokens to 600 or more"
+  },
+  {
+    "case": 4,
+    "pass": true,
+    "words": 16,
+    "text": "Reserved concurrent executions set below account's minimum unreserved limit. Fix: Remove reserved concurrency on new accounts"
+  },
+  {
+    "case": 5,
+    "pass": true,
+    "words": 15,
+    "text": "An additional dependency is missing for using the login credential provider. Fix: pip install botocore[crt]"
+  },
+  {
+    "case": 6,
+    "pass": true,
+    "words": 12,
+    "text": "Your account is currently being verified by Amazon. Fix: Wait, then retry"
+  },
+  {
+    "case": 7,
+    "pass": true,
+    "words": 21,
+    "text": "Model use case details have not been submitted for this account. Fix: Submit the Anthropic use-case form in the Bedrock console"
+  },
+  {
+    "case": 8,
+    "pass": true,
+    "words": 8,
+    "text": "The model claude-sonnet-5-5 is unavailable for this account."
+  },
+  {
+    "case": 9,
+    "pass": true,
+    "words": 17,
+    "text": "The session duration exceeds the 1 hour limit for chained role assumptions. Fix: Remove duration_seconds; sessions auto-renew"
+  },
+  {
+    "case": 10,
+    "pass": true,
+    "words": 17,
+    "text": "Policy has an incorrect AWS account principal ARN. Fix: zsh :u modifier ate the u; use ${A}"
+  },
+  {
+    "case": 11,
+    "pass": true,
+    "words": 12,
+    "text": "Cost Explorer data is unavailable because it has not yet been ingested."
+  },
+  {
+    "case": 12,
+    "pass": true,
+    "words": 19,
+    "text": "Stack DayOneLab failed to update and is in a rollback state. Fix: Delete the empty stack, then deploy again"
+  },
+  {
+    "case": 13,
+    "pass": true,
+    "words": 8,
+    "text": "No Bedrock Gateway operations available in the SDK."
+  },
+  {
+    "case": 14,
+    "pass": true,
+    "words": 8,
+    "text": "The model identifier you provided is not valid."
+  },
+  {
+    "case": 15,
+    "pass": false,
+    "words": 9,
+    "text": "Too many requests were made, causing a throttling exception."
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "name": "day-one-lab",
+  "env": {
+    "production": {},
+    "preview": {}
+  }
+}

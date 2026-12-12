@@ -1,0 +1,54 @@
+# BUILD_LOG — Day-One Lab (append-only)
+
+- 2026-12-12 DECISION: Project = Day-One Lab. Rejected (already exist): LP "Bar Raiser" scorer (Amazon Resume Optimizer, Edesy, FinalRound), PR/FAQ generator, repo→launch-post (Shipmate, WhatDidIBuild, Code Tweet), Bedrock leaderboard (Artificial Analysis), AI hackathon judge (DoraHacks, Devfolio). Rejected HackOdds: Devpost ToS Section 4 bans automated scraping.
+- 2026-12-12 ERROR: CMA POST /agents → 403 permission_error "This service is not available for this account" (Paid plan, us-west-2, model us.anthropic.claude-sonnet-4-6).
+- 2026-12-12 ERROR: Converse amazon.ergo-1.0 → ValidationException "on-demand throughput isn't supported. Retry ... inference profile".
+- 2026-12-12 FIX: use inference profile us.amazon.ergo-1.0 → works.
+- 2026-12-12 ERROR: Ergo maxTokens=80 → text null (all 80 output tokens spent on hidden reasoning).
+- 2026-12-12 FIX: maxTokens=600 → answer returned.
+- 2026-12-12 METRIC: Ergo one call: 79 in / 254 out tokens, latencyMs 1665 (single run, n=1 — small sample).
+- 2026-12-12 DECISION: profile `personal` → role sujal-build (PowerUser + IAM read-only + assume cdk-*), not root.
+
+## Snags
+| What I saw | Why | Fix |
+|---|---|---|
+| CMA 403 "not available for this account" | preview gated for this account (not only Free plan) | none yet; AWS Sales form |
+| Ergo on-demand ID rejected | Ergo only served via inference profiles | use us.amazon.ergo-1.0 |
+| Ergo returned no text | reasoning tokens used up maxTokens | raise maxTokens (≥600) |
+| zsh ate "u" in "$A:user" | zsh `:u` modifier | use ${A} |
+| boto3 can't read `aws login` profile | needs CRT extra | pip install "botocore[crt]" |
+| Lambda reserved concurrency rejected | new accounts: 10 total, all must stay unreserved | drop it; guard with schedule + 0 retries |
+| AI explainer invented fixes | model was asked to write the fix | code attaches known fix verbatim; model only describes |
+| amplifygen3 create blocked | needs IAM role creation; build role has none | one-time create with admin, deploys with sujal-build |
+| Bedrock Gateway: nothing to call | gated preview, no SDK ops yet | mark no_api, re-check daily |
+- 2026-12-12 DECISION: credit budget rule — probes once/day, explainer only on status change (Nova Micro), prefer $0 probes; target < $0.10/month.
+- 2026-12-12 ERROR: boto3 with profile→admin (aws login session) → MissingDependencyException "Using the login credential provider requires ... botocore[crt]"; follow-on InfiniteLoopConfigError.
+- 2026-12-12 FIX: pip install "botocore[crt]" in .venv.
+- 2026-12-12 METRIC: M1 first full run (n=1 each): CMA gated 403 (305 ms, GET /agents read-only); Bedrock Gateway no_api (boto3 1.44.23 has no gateway ops); Amplify Gen 3 works (ListApps, 0 apps, 430 ms); Ergo snag (73 in / 35 out tokens, 1424 ms); Nova 2 Lite works (53 in / 3 out, 705 ms). Total AI tokens this run: 126 in / 38 out.
+- 2026-12-12 FIX: tests caught a fake 403 message that didn't match the real one; CMA probe now separates "gated" (body says "not available for this account") from IAM-deny 403 (= broken). 9/9 tests pass.
+- 2026-12-12 DECISION: Lambda asset bundles boto3 1.44.23 (built-in Lambda boto3 may not know amplifygen3). Asset 33 MB.
+- 2026-12-12 TIMING: cdk bootstrap (admin) 58 s.
+- 2026-12-12 ERROR: cdk deploy → Lambda CREATE_FAILED "Specified ReservedConcurrentExecutions for function decreases account's UnreservedConcurrentExecution below its minimum value of [10]".
+- 2026-12-12 FIX: new account Lambda concurrency quota is 10 and all 10 must stay unreserved → removed reservedConcurrentExecutions; runaway guard = daily schedule + retryAttempts 0 + maxEventAge 10 min + no public trigger.
+- 2026-12-12 DECISION: deleted empty ROLLBACK_COMPLETE stack DayOneLab (all resources already DELETE_COMPLETE) with Sujal's OK, then redeployed.
+- 2026-12-12 TIMING: cdk deploy (2nd try) 62.85 s.
+- 2026-12-12 METRIC: M2 live check (Lambda invoke, n=1): all 5 statuses match M1 — ergo snag 1402 ms, nova-2-lite works 515 ms, CMA gated 214 ms, amplify-gen3 works 197 ms, bedrock-gateway no_api. Rows written to DynamoDB (history + LATEST).
+- 2026-12-12 METRIC: explainer eval v1 (Nova Micro, model writes line + fix): keyword 12/15; human review 12/15 — 1 hallucinated fix (#10 "remove the extra AWS"), 1 wrong cause (#4 "too low"), 1 invented fix (#8 "contact support").
+- 2026-12-12 METRIC: eval v2 (stricter prompt): 13/15; model leaked prompt structure ("Part 1/Part 2"), still ignored known_fix on #10.
+- 2026-12-12 DECISION: model writes ONLY "what is happening" (≤18 words); code appends the known fix verbatim → model can never invent/distort a fix.
+- 2026-12-12 METRIC: eval v3: 14/15 (the 1 fail = outdated grader expecting a fix where none was given). Human review: 0 invented fixes; 1 minor overclaim (#11 "has not yet been ingested" vs error's "might not"). Latency p50 0.61 s / p95 0.85 s over 15 calls (small sample). Tokens 1,182 in / 207 out for all 15.
+- 2026-12-12 METRIC: M3 live: invoke #1 explained 3 cards (315 in / 41 out tokens), invoke #2 explained 0 → credit rule verified. "works" cards use a fixed line (no AI call).
+- 2026-12-12 DECISION: no Amplify Gen 3 database (Basic plan pauses a backend after 7 idle days and won't auto-wake). Site stays static; data = cards.json in a PRIVATE S3 bucket served by CloudFront (OAC). Visitors never trigger Lambda/DynamoDB/Bedrock.
+- 2026-12-12 TIMING: cdk deploy with new CloudFront distribution 216.83 s.
+- 2026-12-12 METRIC: public check: cards.json HTTP 200, cache-control max-age=300, 5 cards, 0 IDs/ARNs (grep), direct S3 URL → 403, CORS header present when Origin sent. Lambda run made 0 AI calls (no status change).
+- 2026-12-12 ERROR: aws-cli 2.42.3 has no `amplifygen3` commands (needed for `aws amplifygen3 deploy`); brew offers 2.43.7.
+- 2026-12-12 FIX: brew upgrade awscli 2.42.3 → 2.43.7 → `aws amplifygen3` available.
+- 2026-12-12 ERROR: `aws agent-toolkit search-skills` → NoRegion "You must specify a region". FIX: pass --region us-east-1.
+- 2026-12-12 DECISION: installed Agent Toolkit skill `aws-amplify` into Claude Code; frontend will be built + deployed by Claude Code using that skill (hackathon proof).
+- 2026-12-12 ERROR: headless Claude Code run → "Failed to authenticate: this login reached its time limit". FIX: Sujal ran `claude auth login`.
+- 2026-12-12 DECISION: frontend built by Claude Code (headless) using Agent Toolkit skill aws-amplify (log: proof/claude-code-amplify-run.jsonl shows it reading SKILL.md + references first). Plain HTML/CSS/JS in site/public, 10.6 KB, 0 IDs/ARNs.
+- 2026-12-12 ERROR: `aws amplifygen3 create` blocked — needs iam:CreateRole/AttachRolePolicy/PassRole/GetRole; sujal-build has no IAM write (by design). Nothing was created.
+- 2026-12-12 METRIC: local check: page loads live cards.json from CloudFront, renders 5 cards correctly (screenshot).
+- 2026-12-12 DECISION: with Sujal's OK, ran `aws amplifygen3 create --name day-one-lab` once with profile admin (creates app + roles; Basic $0 plan). amplify.jsonc has no IDs.
+- 2026-12-12 TIMING: `aws amplifygen3 deploy --prebuilt public` with profile personal (sujal-build): preview 4.0 s, production 3.9 s. No extra IAM needed for deploys.
+- 2026-12-12 METRIC: LIVE https://day-one-lab.amplify.app → HTTP 200, renders 5 live cards from CloudFront in Chrome, 0 console errors.
