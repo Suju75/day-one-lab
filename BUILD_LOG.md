@@ -52,3 +52,7 @@
 - 2026-12-12 DECISION: with Sujal's OK, ran `aws amplifygen3 create --name day-one-lab` once with profile admin (creates app + roles; Basic $0 plan). amplify.jsonc has no IDs.
 - 2026-12-12 TIMING: `aws amplifygen3 deploy --prebuilt public` with profile personal (sujal-build): preview 4.0 s, production 3.9 s. No extra IAM needed for deploys.
 - 2026-12-12 METRIC: LIVE https://day-one-lab.amplify.app → HTTP 200, renders 5 live cards from CloudFront in Chrome, 0 console errors.
+- 2026-12-12 COST: AWS Budget actual spend (before credits) $0.00; Free Tier credits $160 (was $120 at session start — API doesn't say why; likely "explore services" onboarding credits). All Day-One Lab resources tagged project=day-one-lab (Lambda x2, DynamoDB, S3, logs, CloudFormation, CloudFront). Amplify Gen 3 app not tagged (CLI has no tag option seen). Nothing unused to remove. Parked: claude-managed-agents stack + ECR image (kept per Launch Sprint rule 4).
+- 2026-12-12 DECISION: README, docs/demo.gif (6 frames, Chrome), docs/demo-script.md, docs/builder-center-article.md (~870 words), docs/linkedin-post.md drafted from this log.
+- 2026-12-12 METRIC: secret scan before push: gitleaks (staged) no leaks; grep 5 hits = templates/placeholders only, 0 real IDs. Raw Claude Code log contains the account ID → only a redacted copy is committed.
+- 2026-12-12 DECISION: GitHub repo Suju75/day-one-lab created PRIVATE and pushed. Going public waits for Sujal's OK.
