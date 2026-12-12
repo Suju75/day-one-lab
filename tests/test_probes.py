@@ -60,5 +60,30 @@ class CmaIamDeny(unittest.TestCase):
             row = run.run_one("claude-managed-agents-bedrock")
         self.assertEqual(row["status"], "broken")
 
+class Batch2(unittest.TestCase):
+    def test_list_probe_works(self):
+        with mock.patch.object(run.S, "client") as c:
+            c.return_value.list_agent_contexts.return_value = {"items": []}
+            self.assertEqual(run.run_one("aws-context")["status"], "works")
+    def test_our_iam_deny_is_broken_not_gated(self):
+        with mock.patch.object(run.S, "client") as c:
+            c.return_value.list_agent_contexts.side_effect = client_error(
+                "AccessDeniedException", "User: x is not authorized to perform: context:ListAgentContexts (preview)")
+            self.assertEqual(run.run_one("aws-context")["status"], "broken")
+    def test_service_gate_is_gated(self):
+        with mock.patch.object(run.S, "client") as c:
+            c.return_value.list_portals.side_effect = client_error(
+                "AccessDeniedException", "This service is not available for this account 123456789012")
+            row = run.run_one("api-gateway-api-portal")
+        self.assertEqual(row["status"], "gated"); self.assertNotIn("123456789012", row["error"])
+    def test_gpt6_not_available_is_gated(self):
+        with mock.patch.object(run.S, "client") as c:
+            c.return_value.converse.side_effect = client_error(
+                "AccessDeniedException", "openai.gpt-6-astra is not available for this account.")
+            self.assertEqual(run.run_one("openai-gpt-6-on-bedrock")["status"], "gated")
+    def test_no_api_when_sdk_has_no_service(self):
+        with mock.patch.object(run.S, "get_available_services", return_value=["ec2", "quicksight"]):
+            self.assertEqual(run.run_one("aws-quick-docs")["status"], "no_api")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -72,3 +72,18 @@
 - 2026-12-12 DECISION: Builder Center article PUBLISHED (Sujal's OK): https://builder.aws.com/content/3NMtZlu7AQvUz1yay3ZzPPWDhbb/day-one-lab-i-test-every-new-aws-launch-in-a-normal-account-so-you-know-what-actually-works (no inline photos yet; can be added by editing).
 - 2026-12-12 METRIC: old CMA article at check time: 35 likes, 22 comments; 2 were questions (abdennour, Alok Debnath), both answered.
 - 2026-12-12 ERROR: Sonnet 5.5 cross-region TPM quota request (filed Dec 11) → CASE_CLOSED; applied value still 0.
+
+## 2026-12-12 — SHIP: hackathon submission
+- DECISION: joined "Amplify Your Ideas" (user OK) and published Day-One Lab as the project.
+- Project page: https://builder.aws.com/project/3NNNM7RGJo7gUihJ9WKKGFt0lA8/day-one-lab-every-new-aws-launch-tested-for-real
+- Fields: live URL, repo, video, article, Agent Toolkit proof link, cover image, tags #workplace-efficiency + #aws-amplify. The agent-toolkit tag didn't stick (only 2 tags saved).
+- The site's pre-publish checks (broken links, malicious links, profanity) passed. "Published successfully" shown.
+
+## 2026-12-12 — Batch 2: 5 → 19 launches
+- DECISION: added 14 re:Invent 2026 launches. 13 are $0 read-only list calls or SDK checks; 1 (GPT-6) is a tiny model call.
+- FINDING: GPT-6 on Bedrock is listed ACTIVE with an inference profile, but the call returns "not available for this account" → gated. (I first guessed "profile snag" from metadata; the real call proved otherwise.)
+- FINDING: Nova Act has no us-west-2 endpoint; works in us-east-1 → snag with fix.
+- FINDING: Greenlight, Quick Docs, Project C2 have no SDK service yet → no_api.
+- TESTS: 14/14 (5 new: list works, our-IAM-deny = broken, service gate = gated, GPT-6 gated, no_api).
+- DEPLOY: IAM-only change + code. Live invoke 200. 19 cards, no IDs/ARNs. Explainer ran 5× (436 in / 72 out tokens).
+- COST: still ~$0/month; daily run adds ~14 list calls (free) + 1 refused GPT-6 call (no tokens billed).

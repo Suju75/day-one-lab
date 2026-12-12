@@ -86,6 +86,24 @@ export class DayOneLabStack extends cdk.Stack {
     }));
     // Amplify Gen 3: read-only list.
     fn.addToRolePolicy(new iam.PolicyStatement({ actions: ["amplifygen3:ListApps"], resources: ["*"] }));
+    // Batch 2 (Dec 12): read-only list calls only. No create/update/delete anywhere.
+    fn.addToRolePolicy(new iam.PolicyStatement({
+      actions: [
+        "context:ListAgentContexts", "lambda:ListWebFunctions", "lambda:ListManagedMicrovmImages",
+        "lambda:ListRuntimes", "apiportal:ListPortals", "continuum:ListEnvironments",
+        "aidevops:ListAgentSpaces", "credentialbroker:ListCredentialProviderPools",
+        "neptune-graph:ListGraphs", "nova-act:ListWorkflowDefinitions",
+      ],
+      resources: ["*"],
+    }));
+    // GPT-6 probe: one tiny call (currently returns "not available for this account").
+    fn.addToRolePolicy(new iam.PolicyStatement({
+      actions: ["bedrock:InvokeModel"],
+      resources: [
+        `arn:aws:bedrock:${region}:${account}:inference-profile/us.openai.gpt-6-astra`,
+        "arn:aws:bedrock:us-*::foundation-model/openai.gpt-6-astra",
+      ],
+    }));
 
     // Once a day (credit rule). 14:00 UTC = 8 AM Dallas.
     new scheduler.Schedule(this, "Daily", {
