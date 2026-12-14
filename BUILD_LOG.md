@@ -94,3 +94,31 @@
 - Live run: 36 cards — works 19, gated 9, snag 4, no_api 4, broken 0. No IDs/ARNs. Explainer ran 9× (765 in / 144 out tokens).
 - Tests 19/19. Deploy: IAM read-only additions + code.
 - Note for scorecard: Nova 2 Lite isn't a re:Invent 2026 launch — exclude it from the re:Invent totals.
+
+## 2026-12-13 01:00 CT — Scheduled publish: blocked
+- Scheduled 1 AM run opened the draft; title/body/tags verified unchanged (incl. "On Dec 12" fix).
+- Publish click was blocked by auto mode (posting publicly under Sujal's name). Not retried another way.
+- Draft stays ready under Your drafts; Sujal to click Publish.
+- 01:04 CT: Sujal said "Publish". Published. Site checks passed (links, malicious links, profanity, title, description). "You're live!" shown.
+- Live: https://builder.aws.com/content/3NNPaLbLwNiOjN1D5zuL9kRitfa/gpt-6-is-listed-on-amazon-bedrock-my-normal-account-cant-call-it
+
+## 2026-12-13 01:20 CT — Bedrock third-party models blocked: diagnosis + support case
+- Tested: Claude Haiku/Sonnet/Opus 5.5, Fable 5.1, Opus 5, GPT-6 astra/luna, GPT-5.6 → all "not available for this account". Nova Micro, Nova 2 Lite, gpt-oss-20b work.
+- Availability API: AUTHORIZED / entitlement AVAILABLE / region AVAILABLE, but agreement NOT_AVAILABLE. Anthropic FTU form on file.
+- DECISION (Sujal OK): accepted the Bedrock agreement for anthropic.claude-haiku-5-5 → agreement AVAILABLE, call still blocked. So it's an account-level restriction.
+- Opened AWS Support case 179714644200503 (Account and billing → Account → Other Account Issues, General question, web/email). Status: Work in progress. Text in docs/support-case-bedrock-access.md.
+
+## 2026-12-14 00:45 CT — Scorecard step 2 of 3
+- Scorecard image built from the Dec 13 run: 35 re:Invent-season launches (Nova 2 Lite excluded) → 18 works, 4 snag, 9 gated, 4 no API. docs/scorecard/day-one-lab-scorecard.png (+ scorecard.py to regenerate).
+- Platform drafts written: docs/scorecard/posts.md (LinkedIn, r/aws, HN Show HN, X thread, Builder Center). Every claim checked against probe results.
+- Also: replied to Alok Debnath's question on the CMA article (support gave no reason; account-level block). AWS case 179714644200503 still unassigned; Haiku/Sonnet 5.5/GPT-6 still blocked on Dec 14 retest.
+
+## 2026-12-14 00:55 CT — Bedrock block: AWS's real answer found + public correction
+- ERROR (mine): told Alok publicly "no reason given" without reading the old quota case. FIX: read case 179705355900635 — AWS's automated reply says access "may depend on ... account history, and usage patterns", "unable to approve at this time", "subject to change automatically as time passes". Posted a correction reply under Alok's thread (+ answered his timeline question: none yet).
+- Posted update on case 179714644200503 (still Unassigned). Reply form on an existing case offers Web or Phone only, no chat.
+- Conclusion: third-party Bedrock models are an account-history gate on AWS's side; nothing in settings fixes it.
+
+## 2026-12-14 01:00 CT — Account-age correction
+- ERROR (mine): I'd described the account as "~1-month-old" (site note, README, SPEC, GPT-6 article caveat, scorecard, drafts, support case). IAM credential report: root created 2026-12-11T23:32:20Z → the account is ~2 days old.
+- FIX: site account_note, README, SPEC, scorecard.py, posts.md, post-gpt6 draft now say "brand-new personal account (created Dec 11, 2026, Paid plan)". Deployed + invoked; S3 cards.json verified.
+- This also explains the Bedrock block: AWS's reply cites account history.

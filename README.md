@@ -7,7 +7,7 @@
 **Live:** https://day-one-lab.amplify.app
 
 ## What it does
-Every day at 8:07 AM (Dallas), a small Lambda function sends one cheap, real API call ("probe") to each new AWS launch from a ~1-month-old Paid-plan personal account in us-west-2. Each launch gets a card:
+Every day at 8:07 AM (Dallas), a small Lambda function sends one cheap, real API call ("probe") to each new AWS launch from a brand-new personal account (created Dec 11, 2026, Paid plan) in us-west-2. Each launch gets a card:
 
 | Badge | Meaning |
 |---|---|

@@ -47,7 +47,7 @@ NAT, AgentCore sessions that bill runtime). Those get a one-time manual test + w
 ## Risks
 - A probe accidentally creates a billable resource → every probe is reviewed, tagged, and must be read-only or fail-before-create; daily cost check.
 - Leaking account IDs/ARNs in stored error text → scrub 12-digit numbers and arn:aws strings before saving.
-- "Gated" may depend on account age/plan → each card says "tested in a ~1-month-old Paid-plan personal account".
+- "Gated" may depend on account age/plan → each card says "tested in a brand-new (Dec 11, 2026) Paid-plan personal account".
 - Hackathon rules: needs Agent Toolkit Amplify-skill proof, live URL, repo, <3 min video, 500+ word article, category tag
   (#workplace-efficiency). Deadline Jan 15, 2027 11:59 PM PST. Overlaps BUAN 6312 final.
 - Amplify Gen 3 is 12 days old → itself a Day-One Lab card; fall back to Amplify Hosting if the $0 plan has a blocker.

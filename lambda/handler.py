@@ -43,7 +43,7 @@ def handler(event, context):
         TABLE.put_item(Item={**item, "pk": r["launch"], "sk": "LATEST"})
     cards = [{k: r[k] for k in PUBLIC_FIELDS if k in r} for r in rows if r["status"] != "retry_later"]
     if os.environ.get("DATA_BUCKET") and cards:
-        body = {"generated_at": rows[0]["tested_at"], "account_note": "Tested in a ~1-month-old Paid-plan personal AWS account, us-west-2.",
+        body = {"generated_at": rows[0]["tested_at"], "account_note": "Tested in a brand-new personal AWS account (created Dec 11, 2026, Paid plan), us-west-2.",
                 "cards": cards}
         S3.put_object(Bucket=os.environ["DATA_BUCKET"], Key="cards.json", Body=json.dumps(body, indent=1).encode(),
                       ContentType="application/json", CacheControl="max-age=300")

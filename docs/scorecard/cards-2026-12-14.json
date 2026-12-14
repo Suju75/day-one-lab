@@ -1,0 +1,293 @@
+{
+ "generated_at": "2026-12-14T06:54:50+00:00",
+ "account_note": "Tested in a brand-new personal AWS account (created Dec 11, 2026, Paid plan), us-west-2.",
+ "cards": [
+  {
+   "launch": "amazon-ergo",
+   "status": "snag",
+   "explanation": "Model ID amazon.ergo-1.0 can't use on-demand throughput. Fix: Call it through the inference profile us.amazon.ergo-1.0; give maxTokens >= 600 (hidden reasoning uses tokens).",
+   "tested_at": "2026-12-14T06:54:50+00:00",
+   "status_since": "2026-12-12T08:52:11+00:00",
+   "latency_ms": 1019,
+   "in_tokens": 73,
+   "out_tokens": 52,
+   "fix": "Call it through the inference profile us.amazon.ergo-1.0; give maxTokens >= 600 (hidden reasoning uses tokens)."
+  },
+  {
+   "launch": "nova-2-lite",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:50+00:00",
+   "status_since": "2026-12-12T08:52:11+00:00",
+   "latency_ms": 475,
+   "in_tokens": 53,
+   "out_tokens": 3
+  },
+  {
+   "launch": "claude-managed-agents-bedrock",
+   "status": "gated",
+   "explanation": "The service is unavailable for this account.",
+   "tested_at": "2026-12-14T06:54:50+00:00",
+   "status_since": "2026-12-12T08:52:11+00:00",
+   "latency_ms": 188,
+   "http": 403
+  },
+  {
+   "launch": "bedrock-gateway",
+   "status": "no_api",
+   "explanation": "No Bedrock Gateway operations available in the SDK yet.",
+   "tested_at": "2026-12-14T06:54:51+00:00",
+   "status_since": "2026-12-12T08:52:12+00:00"
+  },
+  {
+   "launch": "amplify-gen3",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:52+00:00",
+   "status_since": "2026-12-12T08:52:12+00:00",
+   "latency_ms": 190
+  },
+  {
+   "launch": "aws-context",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:52+00:00",
+   "status_since": "2026-12-12T14:08:22+00:00",
+   "latency_ms": 141
+  },
+  {
+   "launch": "lambda-web-functions",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:52+00:00",
+   "status_since": "2026-12-12T14:08:22+00:00",
+   "latency_ms": 162
+  },
+  {
+   "launch": "lambda-microvms",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:52+00:00",
+   "status_since": "2026-12-12T14:08:22+00:00",
+   "latency_ms": 119
+  },
+  {
+   "launch": "lambda-core-runtimes",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:52+00:00",
+   "status_since": "2026-12-12T14:08:22+00:00",
+   "latency_ms": 168
+  },
+  {
+   "launch": "api-gateway-api-portal",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:53+00:00",
+   "status_since": "2026-12-12T14:08:22+00:00",
+   "latency_ms": 205
+  },
+  {
+   "launch": "aws-continuum",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:53+00:00",
+   "status_since": "2026-12-12T14:08:23+00:00",
+   "latency_ms": 202
+  },
+  {
+   "launch": "aws-devops-ops-agent",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:53+00:00",
+   "status_since": "2026-12-12T14:08:23+00:00",
+   "latency_ms": 182
+  },
+  {
+   "launch": "iam-credential-broker",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:53+00:00",
+   "status_since": "2026-12-12T14:08:23+00:00",
+   "latency_ms": 134
+  },
+  {
+   "launch": "neptune-graph-sessions",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:53+00:00",
+   "status_since": "2026-12-12T14:08:23+00:00",
+   "latency_ms": 161
+  },
+  {
+   "launch": "amazon-nova-act",
+   "status": "snag",
+   "explanation": "Could not connect to endpoint URL for nova-act in US West 2 region. Fix: Create the Nova Act client in us-east-1 (region_name='us-east-1'); it has no endpoint in us-west-2.",
+   "tested_at": "2026-12-14T06:54:54+00:00",
+   "status_since": "2026-12-12T14:08:24+00:00",
+   "latency_ms": 251,
+   "fix": "Create the Nova Act client in us-east-1 (region_name='us-east-1'); it has no endpoint in us-west-2."
+  },
+  {
+   "launch": "openai-gpt-6-on-bedrock",
+   "status": "gated",
+   "explanation": "The requested model is unavailable for this AWS account. Fix: No self-serve fix: AWS lists the model, but a normal account gets 'not available'. AWS points to Sales.",
+   "tested_at": "2026-12-14T06:54:54+00:00",
+   "status_since": "2026-12-12T14:08:24+00:00",
+   "fix": "No self-serve fix: AWS lists the model, but a normal account gets 'not available'. AWS points to Sales."
+  },
+  {
+   "launch": "aws-greenlight",
+   "status": "no_api",
+   "explanation": "The AWS SDK lacks the Greenlight API despite its announcement.",
+   "tested_at": "2026-12-14T06:54:54+00:00",
+   "status_since": "2026-12-12T14:08:24+00:00"
+  },
+  {
+   "launch": "aws-quick-docs",
+   "status": "no_api",
+   "explanation": "The Quick Docs API is announced but not yet available in the AWS SDK.",
+   "tested_at": "2026-12-14T06:54:54+00:00",
+   "status_since": "2026-12-12T14:08:24+00:00"
+  },
+  {
+   "launch": "project-code-confidence-c2",
+   "status": "no_api",
+   "explanation": "Project C2 API is not yet available in the AWS SDK.",
+   "tested_at": "2026-12-14T06:54:54+00:00",
+   "status_since": "2026-12-12T14:08:24+00:00"
+  },
+  {
+   "launch": "elb-for-envoy",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:54+00:00",
+   "status_since": "2026-12-12T14:35:37+00:00",
+   "latency_ms": 116
+  },
+  {
+   "launch": "aws-assurance",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:55+00:00",
+   "status_since": "2026-12-12T14:35:37+00:00",
+   "latency_ms": 119
+  },
+  {
+   "launch": "agentcore-runtime-v2",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:55+00:00",
+   "status_since": "2026-12-12T14:35:37+00:00",
+   "latency_ms": 186
+  },
+  {
+   "launch": "athena-duckdb",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:55+00:00",
+   "status_since": "2026-12-12T14:35:37+00:00"
+  },
+  {
+   "launch": "aurora-database-branching",
+   "status": "snag",
+   "explanation": "DescribeBranches is unavailable in this region for aurora-database-branching. Fix: Aurora database branching (preview) is only in us-east-2 so far: create the cluster there.",
+   "tested_at": "2026-12-14T06:54:56+00:00",
+   "status_since": "2026-12-12T14:35:38+00:00",
+   "fix": "Aurora database branching (preview) is only in us-east-2 so far: create the cluster there."
+  },
+  {
+   "launch": "device-farm-virtual-devices",
+   "status": "snag",
+   "explanation": "Only two Android emulators are available: Google Pixel 10 and Google Pixel 11. Fix: iOS simulators were announced but aren't in the device list yet. Use real devices for that platform for now.",
+   "tested_at": "2026-12-14T06:54:56+00:00",
+   "status_since": "2026-12-12T14:35:38+00:00",
+   "fix": "iOS simulators were announced but aren't in the device list yet. Use real devices for that platform for now."
+  },
+  {
+   "launch": "ecr-public-premium-content",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:56+00:00",
+   "status_since": "2026-12-12T14:35:39+00:00",
+   "latency_ms": 324
+  },
+  {
+   "launch": "ec2-at-the-edge",
+   "status": "gated",
+   "explanation": "DescribeVirtualEdgeNetworkGateways is not a valid action for this service. Fix: No self-serve fix: the API is in the SDK, but EC2 rejects it for this account (gated preview).",
+   "tested_at": "2026-12-14T06:54:57+00:00",
+   "status_since": "2026-12-12T14:35:40+00:00",
+   "fix": "No self-serve fix: the API is in the SDK, but EC2 rejects it for this account (gated preview)."
+  },
+  {
+   "launch": "ec2-t9g",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:57+00:00",
+   "status_since": "2026-12-12T14:35:40+00:00"
+  },
+  {
+   "launch": "ec2-x9g",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:58+00:00",
+   "status_since": "2026-12-12T14:35:40+00:00"
+  },
+  {
+   "launch": "ec2-i9g",
+   "status": "works",
+   "explanation": "Works as announced in a normal account.",
+   "tested_at": "2026-12-14T06:54:58+00:00",
+   "status_since": "2026-12-12T14:35:40+00:00"
+  },
+  {
+   "launch": "ec2-c9gn",
+   "status": "gated",
+   "explanation": "No EC2 C9gn instances available for this account in specified regions. Fix: No self-serve fix: preview/limited access. Request access from AWS.",
+   "tested_at": "2026-12-14T06:54:59+00:00",
+   "status_since": "2026-12-12T14:35:41+00:00",
+   "fix": "No self-serve fix: preview/limited access. Request access from AWS."
+  },
+  {
+   "launch": "ec2-m9i",
+   "status": "gated",
+   "explanation": "EC2 M9i instances are unavailable in the specified regions for this account. Fix: No self-serve fix: preview/limited access. Request access from AWS.",
+   "tested_at": "2026-12-14T06:55:00+00:00",
+   "status_since": "2026-12-12T14:35:42+00:00",
+   "fix": "No self-serve fix: preview/limited access. Request access from AWS."
+  },
+  {
+   "launch": "ec2-c9a",
+   "status": "gated",
+   "explanation": "EC2 C9a instances unavailable in specified regions for this account. Fix: No self-serve fix: preview/limited access. Request access from AWS.",
+   "tested_at": "2026-12-14T06:55:01+00:00",
+   "status_since": "2026-12-12T14:35:43+00:00",
+   "fix": "No self-serve fix: preview/limited access. Request access from AWS."
+  },
+  {
+   "launch": "ec2-u8inh-high-memory",
+   "status": "gated",
+   "explanation": "No U8inh EC2 instances available in specified AWS regions. Fix: No self-serve fix: preview/limited access. Request access from AWS.",
+   "tested_at": "2026-12-14T06:55:02+00:00",
+   "status_since": "2026-12-12T14:35:45+00:00",
+   "fix": "No self-serve fix: preview/limited access. Request access from AWS."
+  },
+  {
+   "launch": "ec2-mac-m6",
+   "status": "gated",
+   "explanation": "No Mac M6 instances available for this account in specified regions. Fix: No self-serve fix: preview/limited access. Request access from AWS.",
+   "tested_at": "2026-12-14T06:55:03+00:00",
+   "status_since": "2026-12-12T14:35:46+00:00",
+   "fix": "No self-serve fix: preview/limited access. Request access from AWS."
+  },
+  {
+   "launch": "ec2-p7-rubin",
+   "status": "gated",
+   "explanation": "Your AWS account lacks required limits for EC2 Capacity Blocks. Fix: Sold only through EC2 Capacity Blocks; a new account's limits are too low. Ask AWS for a Capacity Blocks limit increase.",
+   "tested_at": "2026-12-14T06:55:03+00:00",
+   "status_since": "2026-12-12T14:35:46+00:00",
+   "fix": "Sold only through EC2 Capacity Blocks; a new account's limits are too low. Ask AWS for a Capacity Blocks limit increase."
+  }
+ ]
+}

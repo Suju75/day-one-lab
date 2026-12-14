@@ -13,7 +13,7 @@ Fix: create the client with `region_name="us-east-1"`.
 - ✅ Works from day one: AWS Context, Lambda Web Functions, Lambda MicroVMs, Lambda Core runtimes, API Portal, Continuum, DevOps/Ops Agent, IAM Credential Broker, Neptune Graph Sessions
 - ⚪ No API in the SDK yet: AWS Greenlight, Quick Docs, Project C2
 
-**Caveat:** these results come from one ~1-month-old Paid-plan personal account in us-west-2, tested Dec 12, 2026. Older or enterprise accounts may see something different. If yours does, tell me in the comments and I'll note it on the card.
+**Caveat:** these results come from one brand-new personal account (created Dec 11, 2026, Paid plan) in us-west-2, tested Dec 12, 2026. Older or enterprise accounts may see something different. If yours does, tell me in the comments and I'll note it on the card.
 
 Live tracker (refreshes daily): https://day-one-lab.amplify.app
 Code: https://github.com/Suju75/day-one-lab
